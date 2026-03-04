@@ -1,0 +1,97 @@
+import { Link } from "react-router-dom";
+import { Phone, Mail, MapPin } from "lucide-react";
+
+const Footer = () => {
+  return (
+    <footer className="bg-primary text-primary-foreground">
+      {/* Gold divider */}
+      <div className="h-[2px] gold-gradient" />
+
+      <div className="container mx-auto px-6 lg:px-12 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          {/* Brand */}
+          <div>
+            <Link to="/" className="inline-block mb-6">
+              <span className="text-4xl font-serif font-bold text-gold">&</span>
+              <p className="text-xl font-serif font-semibold tracking-wider mt-1">
+                C <span className="text-gold">&</span> E
+              </p>
+            </Link>
+            <p className="text-sm text-primary-foreground/60 leading-relaxed">
+              [Insert brief firm tagline or mission statement here]
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+              Navigation
+            </h4>
+            <ul className="space-y-3">
+              {["About", "Practice Areas", "Attorneys", "Blog", "Contact"].map((item) => (
+                <li key={item}>
+                  <Link
+                    to={`/${item.toLowerCase().replace(" ", "-")}`}
+                    className="text-sm text-primary-foreground/60 hover:text-gold transition-colors duration-300"
+                  >
+                    {item}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+              Contact
+            </h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <Phone className="h-4 w-4 mt-0.5 text-gold" />
+                <span className="text-sm text-primary-foreground/60">[Insert Phone Number]</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="h-4 w-4 mt-0.5 text-gold" />
+                <span className="text-sm text-primary-foreground/60">[Insert Email Address]</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 mt-0.5 text-gold" />
+                <span className="text-sm text-primary-foreground/60">[Insert Office Address]</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Office Hours */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+              Office Hours
+            </h4>
+            <ul className="space-y-3 text-sm text-primary-foreground/60">
+              <li>Monday – Friday</li>
+              <li>[Insert Hours]</li>
+              <li className="pt-2">Saturday</li>
+              <li>[Insert Hours]</li>
+              <li className="pt-2">Sunday</li>
+              <li>Closed</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-primary-foreground/40">
+            © {new Date().getFullYear()} C & E Law Firm. All rights reserved.
+          </p>
+          <div className="flex gap-6 text-xs text-primary-foreground/40">
+            <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-gold transition-colors">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

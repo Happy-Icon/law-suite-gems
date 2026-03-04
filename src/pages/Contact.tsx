@@ -1,0 +1,248 @@
+import Layout from "@/components/Layout";
+import ScrollReveal from "@/components/ScrollReveal";
+import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { useState } from "react";
+
+const offices = [
+  {
+    city: "[City Name 1]",
+    address: "[Insert Full Address Line 1]",
+    address2: "[Insert Full Address Line 2]",
+    phone: "[Insert Phone]",
+    email: "[Insert Email]",
+  },
+  {
+    city: "[City Name 2]",
+    address: "[Insert Full Address Line 1]",
+    address2: "[Insert Full Address Line 2]",
+    phone: "[Insert Phone]",
+    email: "[Insert Email]",
+  },
+];
+
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    practiceArea: "",
+    message: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission
+    console.log(formData);
+  };
+
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div className="absolute inset-0 navy-gradient opacity-95" />
+        <div className="relative container mx-auto px-6 lg:px-12 text-center z-10">
+          <ScrollReveal>
+            <span className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-4 block">
+              Get In Touch
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6">
+              Contact <span className="text-gold italic">Us</span>
+            </h1>
+            <div className="w-16 h-[2px] gold-gradient mx-auto mb-6" />
+            <p className="text-lg text-white/60 max-w-2xl mx-auto font-light">
+              [Insert contact page intro — Invite visitors to schedule a consultation or reach out with questions]
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Contact Form & Info */}
+      <section className="py-24 lg:py-32">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="grid lg:grid-cols-5 gap-16">
+            {/* Form */}
+            <div className="lg:col-span-3">
+              <ScrollReveal>
+                <span className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-4 block">
+                  Send a Message
+                </span>
+                <h2 className="text-3xl font-serif font-bold mb-8">
+                  Schedule a <span className="text-gold italic">Consultation</span>
+                </h2>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Full Name</label>
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                        placeholder="Your full name"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Email Address</label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                        placeholder="your@email.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Phone Number</label>
+                      <input
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                        placeholder="(555) 000-0000"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Practice Area</label>
+                      <select
+                        value={formData.practiceArea}
+                        onChange={(e) => setFormData({ ...formData, practiceArea: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                      >
+                        <option value="">Select a practice area</option>
+                        <option>[Insert Practice Area 1]</option>
+                        <option>[Insert Practice Area 2]</option>
+                        <option>[Insert Practice Area 3]</option>
+                        <option>[Insert Practice Area 4]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Your Message</label>
+                    <textarea
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      rows={6}
+                      className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors resize-none"
+                      placeholder="Tell us about your case or inquiry..."
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-8 py-4 gold-gradient text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
+                  >
+                    <Send className="h-4 w-4" />
+                    Send Message
+                  </button>
+                </form>
+              </ScrollReveal>
+            </div>
+
+            {/* Contact Info */}
+            <div className="lg:col-span-2">
+              <ScrollReveal delay={0.2}>
+                <div className="space-y-8">
+                  <div>
+                    <span className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-4 block">
+                      Contact Information
+                    </span>
+                    <h2 className="text-3xl font-serif font-bold mb-8">
+                      Reach <span className="text-gold italic">Out</span>
+                    </h2>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-4 p-5 bg-secondary rounded-sm">
+                      <Phone className="h-5 w-5 text-gold mt-0.5" />
+                      <div>
+                        <p className="text-sm font-semibold mb-1">Phone</p>
+                        <p className="text-sm text-muted-foreground">[Insert Phone Number]</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4 p-5 bg-secondary rounded-sm">
+                      <Mail className="h-5 w-5 text-gold mt-0.5" />
+                      <div>
+                        <p className="text-sm font-semibold mb-1">Email</p>
+                        <p className="text-sm text-muted-foreground">[Insert Email Address]</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4 p-5 bg-secondary rounded-sm">
+                      <Clock className="h-5 w-5 text-gold mt-0.5" />
+                      <div>
+                        <p className="text-sm font-semibold mb-1">Office Hours</p>
+                        <p className="text-sm text-muted-foreground">[Insert Office Hours]</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Office Locations */}
+      <section className="py-24 lg:py-32 bg-secondary">
+        <div className="container mx-auto px-6 lg:px-12">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-4 block">
+                Our Offices
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4">
+                Office <span className="text-gold italic">Locations</span>
+              </h2>
+              <div className="w-16 h-[2px] gold-gradient mx-auto" />
+            </div>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {offices.map((office, i) => (
+              <ScrollReveal key={i} delay={i * 0.15}>
+                <div className="bg-card border border-border rounded-sm p-8 hover:border-gold/30 hover:shadow-lg transition-all duration-500">
+                  <h3 className="text-xl font-serif font-semibold mb-4">{office.city}</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <MapPin className="h-4 w-4 text-gold mt-0.5" />
+                      <div className="text-sm text-muted-foreground">
+                        <p>{office.address}</p>
+                        <p>{office.address2}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Phone className="h-4 w-4 text-gold" />
+                      <span className="text-sm text-muted-foreground">{office.phone}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Mail className="h-4 w-4 text-gold" />
+                      <span className="text-sm text-muted-foreground">{office.email}</span>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Map placeholder */}
+          <ScrollReveal delay={0.3}>
+            <div className="mt-16 aspect-[21/9] bg-muted rounded-sm flex items-center justify-center max-w-4xl mx-auto">
+              <div className="text-center text-muted-foreground/40">
+                <MapPin className="h-10 w-10 mx-auto mb-3 text-gold/30" />
+                <p className="text-sm">[Insert Map / Google Maps Embed]</p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Contact;
