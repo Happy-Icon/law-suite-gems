@@ -179,7 +179,7 @@ const Index = () => {
                 <div className="aspect-[4/5] bg-muted rounded-sm overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/40">
                     <div className="text-center">
-                      <span className="text-6xl font-serif font-bold text-gold/20">&</span>
+                      <span className="text-6xl font-logo font-bold text-gold/20">&</span>
                       <p className="text-sm mt-4">[Insert Firm Image]</p>
                     </div>
                   </div>
