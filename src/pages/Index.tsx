@@ -96,7 +96,7 @@ const Index = () => {
         <div className="relative container mx-auto px-6 lg:px-12 text-center z-10">
           <ScrollReveal>
             <div className="inline-block mb-8">
-              <span className="text-8xl md:text-9xl lg:text-[10rem] font-serif font-bold text-gold/20 select-none">
+              <span className="text-8xl md:text-9xl lg:text-[10rem] font-logo font-bold text-gold/20 select-none">
                 &
               </span>
             </div>
