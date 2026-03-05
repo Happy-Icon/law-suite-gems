@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import PracticeAreas from "./pages/PracticeAreas";
 import Attorneys from "./pages/Attorneys";
+import AttorneyProfile from "./pages/AttorneyProfile";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
