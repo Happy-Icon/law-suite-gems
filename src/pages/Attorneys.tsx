@@ -41,7 +41,7 @@ const Attorneys = () => {
                   <div className="aspect-[3/4] bg-muted relative overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">
-                        <span className="text-6xl font-serif font-bold text-gold/15">&</span>
+                        <span className="text-6xl font-logo font-bold text-gold/15">&</span>
                         <p className="text-xs mt-3">[Insert Photo]</p>
                       </div>
                     </div>
@@ -92,7 +92,7 @@ const Attorneys = () => {
       <section className="py-24 lg:py-32 bg-secondary">
         <div className="container mx-auto px-6 lg:px-12 text-center">
           <ScrollReveal>
-            <span className="text-7xl font-serif font-bold text-gold/15 block mb-4">&</span>
+            <span className="text-7xl font-logo font-bold text-gold/15 block mb-4">&</span>
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6">
               Work With <span className="text-gold italic">Our Team</span>
             </h2>

@@ -96,7 +96,7 @@ const Index = () => {
         <div className="relative container mx-auto px-6 lg:px-12 text-center z-10">
           <ScrollReveal>
             <div className="inline-block mb-8">
-              <span className="text-8xl md:text-9xl lg:text-[10rem] font-serif font-bold text-gold/20 select-none">
+              <span className="text-8xl md:text-9xl lg:text-[10rem] font-logo font-bold text-gold/20 select-none">
                 &
               </span>
             </div>
@@ -179,7 +179,7 @@ const Index = () => {
                 <div className="aspect-[4/5] bg-muted rounded-sm overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/40">
                     <div className="text-center">
-                      <span className="text-6xl font-serif font-bold text-gold/20">&</span>
+                      <span className="text-6xl font-logo font-bold text-gold/20">&</span>
                       <p className="text-sm mt-4">[Insert Firm Image]</p>
                     </div>
                   </div>
@@ -315,7 +315,7 @@ const Index = () => {
       <section className="py-24 lg:py-32 bg-secondary">
         <div className="container mx-auto px-6 lg:px-12 text-center">
           <ScrollReveal>
-            <span className="text-7xl font-serif font-bold text-gold/15 block mb-4">&</span>
+            <span className="text-7xl font-logo font-bold text-gold/15 block mb-4">&</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-6">
               Ready to Discuss<br />
               <span className="text-gold italic">Your Case?</span>
