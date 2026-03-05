@@ -47,7 +47,7 @@ const About = () => {
                 <div className="aspect-[4/5] bg-muted rounded-sm overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center text-muted-foreground/40">
-                      <span className="text-6xl font-serif font-bold text-gold/20">&</span>
+                      <span className="text-6xl font-logo font-bold text-gold/20">&</span>
                       <p className="text-sm mt-4">[Insert Firm Photo]</p>
                     </div>
                   </div>

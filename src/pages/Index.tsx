@@ -315,7 +315,7 @@ const Index = () => {
       <section className="py-24 lg:py-32 bg-secondary">
         <div className="container mx-auto px-6 lg:px-12 text-center">
           <ScrollReveal>
-            <span className="text-7xl font-serif font-bold text-gold/15 block mb-4">&</span>
+            <span className="text-7xl font-logo font-bold text-gold/15 block mb-4">&</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-6">
               Ready to Discuss<br />
               <span className="text-gold italic">Your Case?</span>

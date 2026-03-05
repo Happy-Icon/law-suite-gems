@@ -57,7 +57,7 @@ const AttorneyProfile = () => {
                   <div className="aspect-[3/4] bg-muted rounded-sm overflow-hidden border border-border shadow-xl mb-8">
                     <div className="h-full flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">
-                        <span className="text-7xl font-serif font-bold text-gold/15">&</span>
+                        <span className="text-7xl font-logo font-bold text-gold/15">&</span>
                         <p className="text-xs mt-3">[Insert Photo]</p>
                       </div>
                     </div>
