@@ -39,7 +39,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-3xl font-serif font-bold text-gold transition-transform duration-300 group-hover:scale-110">
+            <span className="text-3xl font-bold text-gold transition-transform duration-300 group-hover:scale-110" style={{ fontFamily: "'Times New Roman', Times, serif" }}>
               &
             </span>
             <span className="text-xl font-serif font-semibold tracking-wider">
