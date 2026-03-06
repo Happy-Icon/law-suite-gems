@@ -15,7 +15,7 @@ export const attorneys: Attorney[] = [
   {
     id: "ezra-nyariki",
     name: "Ezra Nyariki",
-    title: "Managing Partner",
+    title: "Partner",
     bio: "[Insert Ezra Nyariki's Bio — Describe background, career highlights, approach to law, notable achievements, and what drives the practice.]",
     specializations: [
       "[Insert Specialization 1]",
