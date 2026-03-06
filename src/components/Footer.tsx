@@ -69,7 +69,7 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3 text-sm text-primary-foreground/60">
               <li>Monday – Friday</li>
-              <li>[Insert Hours]</li>
+              <li>8am - 5pm</li>
               <li className="pt-2">Saturday</li>
               <li>[Insert Hours]</li>
               <li className="pt-2">Sunday</li>
