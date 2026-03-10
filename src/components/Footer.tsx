@@ -28,16 +28,16 @@ const Footer = () => {
               Navigation
             </h4>
             <ul className="space-y-3">
-              {["About", "Practice Areas", "Attorneys", "Blog", "Contact"].map((item) => (
-                <li key={item}>
+              {["About", "Practice Areas", "Attorneys", "Blog", "Contact"].map((item) =>
+              <li key={item}>
                   <Link
-                    to={`/${item.toLowerCase().replace(" ", "-")}`}
-                    className="text-sm text-primary-foreground/60 hover:text-gold transition-colors duration-300"
-                  >
+                  to={`/${item.toLowerCase().replace(" ", "-")}`}
+                  className="text-sm text-primary-foreground/60 hover:text-gold transition-colors duration-300">
+                  
                     {item}
                   </Link>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
@@ -71,7 +71,7 @@ const Footer = () => {
               <li>Monday – Friday</li>
               <li>8am - 5pm</li>
               <li className="pt-2">Saturday</li>
-              <li>[Insert Hours]</li>
+              <li>​Closed</li>
               <li className="pt-2">Sunday</li>
               <li>Closed</li>
             </ul>
@@ -90,8 +90,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 };
 
 export default Footer;
