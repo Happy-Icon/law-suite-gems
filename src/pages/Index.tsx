@@ -115,7 +115,7 @@ const Index = () => {
           
           <ScrollReveal delay={0.4}>
             <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 font-sans font-light leading-relaxed">
-              [Insert your firm's hero tagline — a powerful one-liner about your commitment to justice, excellence, and client success]
+              Built on proven results and trust, driven by excellence
             </p>
           </ScrollReveal>
           
