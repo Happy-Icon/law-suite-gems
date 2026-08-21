@@ -5,12 +5,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { useState, useEffect, useRef } from "react";
 
 const practiceAreas = [
-  { icon: Scale, title: "[Insert Practice Area 1]", desc: "[Insert brief description]" },
-  { icon: Shield, title: "[Insert Practice Area 2]", desc: "[Insert brief description]" },
-  { icon: Briefcase, title: "[Insert Practice Area 3]", desc: "[Insert brief description]" },
-  { icon: Building2, title: "[Insert Practice Area 4]", desc: "[Insert brief description]" },
-  { icon: Users, title: "[Insert Practice Area 5]", desc: "[Insert brief description]" },
-  { icon: FileText, title: "[Insert Practice Area 6]", desc: "[Insert brief description]" },
+  { icon: Scale, title: "Conveyancing", desc: "[Insert brief description]" },
+  { icon: Shield, title: "Litigation", desc: "[Insert brief description]" },
+  { icon: Briefcase, title: "", desc: "[Insert brief description]" },
+  { icon: Building2, title: "Government & Regulatory Compliance", desc: "[Insert brief description]" },
+  { icon: Users, title: "Family Law", desc: "[Insert brief description]" },
+  { icon: FileText, title: "Advisory", desc: "[Insert brief description]" },
 ];
 
 const stats = [

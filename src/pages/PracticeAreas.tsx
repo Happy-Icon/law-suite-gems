@@ -4,12 +4,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { Scale, Shield, Briefcase, Building2, Users, FileText, Gavel, Landmark, ChevronDown } from "lucide-react";
 
 const areas = [
-  { icon: Scale, title: "[Insert Practice Area 1]", desc: "[Insert detailed description of this practice area. Explain the types of cases handled, your firm's approach, and what clients can expect.]" },
-  { icon: Shield, title: "[Insert Practice Area 2]", desc: "[Insert detailed description of this practice area.]" },
-  { icon: Briefcase, title: "[Insert Practice Area 3]", desc: "[Insert detailed description of this practice area.]" },
+  { icon: Scale, title: "Litigation", desc: "[Insert detailed description of this practice area. Explain the types of cases handled, your firm's approach, and what clients can expect.]" },
+  { icon: Shield, title: "Immigration", desc: "[Insert detailed description of this practice area.]" },
+  { icon: Briefcase, title: "Conveyancing", desc: "[Insert detailed description of this practice area.]" },
   { icon: Building2, title: "[Insert Practice Area 4]", desc: "[Insert detailed description of this practice area.]" },
-  { icon: Users, title: "[Insert Practice Area 5]", desc: "[Insert detailed description of this practice area.]" },
-  { icon: FileText, title: "[Insert Practice Area 6]", desc: "[Insert detailed description of this practice area.]" },
+  { icon: Users, title: "Family Law", desc: "[Insert detailed description of this practice area.]" },
+  { icon: FileText, title: "Advisory", desc: "[Insert detailed description of this practice area.]" },
   { icon: Gavel, title: "[Insert Practice Area 7]", desc: "[Insert detailed description of this practice area.]" },
   { icon: Landmark, title: "[Insert Practice Area 8]", desc: "[Insert detailed description of this practice area.]" },
 ];
