@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from "react";
 const practiceAreas = [
   { icon: Scale, title: "Conveyancing", desc: "[Insert brief description]" },
   { icon: Shield, title: "Litigation", desc: "[Insert brief description]" },
-  { icon: Briefcase, title: "", desc: "[Insert brief description]" },
+  { icon: Briefcase, title: "Immigration", desc: "[Insert brief description]" },
   { icon: Building2, title: "Government & Regulatory Compliance", desc: "[Insert brief description]" },
   { icon: Users, title: "Family Law", desc: "[Insert brief description]" },
   { icon: FileText, title: "Advisory", desc: "[Insert brief description]" },
