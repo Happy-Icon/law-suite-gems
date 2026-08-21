@@ -113,10 +113,10 @@ const Contact = () => {
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
                       >
                         <option value="">Select a practice area</option>
-                        <option>[Insert Practice Area 1]</option>
-                        <option>[Insert Practice Area 2]</option>
-                        <option>[Insert Practice Area 3]</option>
-                        <option>[Insert Practice Area 4]</option>
+                        <option>Conveyancing</option>
+                        <option>Litigation</option>
+                        <option>Family Law</option>
+                        <option>Advisory</option>
                       </select>
                     </div>
                   </div>
