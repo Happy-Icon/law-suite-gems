@@ -5,8 +5,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { useState, useEffect, useRef } from "react";
 
 const practiceAreas = [
-  { icon: Scale, title: "Conveyancing", desc: "[Insert brief description]" },
-  { icon: Shield, title: "Litigation", desc: "[Insert brief description]" },
+  { icon: Scale, title: "Conveyancing", desc: "We provide comprehensive conveyancing services for the buying, selling, leasing, and transfer of property, ensuring that every transaction is legally sound, properly documented, and completed efficiently." },
+  { icon: Shield, title: "Litigation", desc: "\n" },
   { icon: Briefcase, title: "Immigration", desc: "[Insert brief description]" },
   { icon: Building2, title: "Government & Regulatory Compliance", desc: "[Insert brief description]" },
   { icon: Users, title: "Family Law", desc: "[Insert brief description]" },
