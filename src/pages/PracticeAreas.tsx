@@ -5,11 +5,11 @@ import { Scale, Shield, Briefcase, Building2, Users, FileText, Gavel, Landmark, 
 
 const areas = [
   { icon: Scale, title: "Conveyancing", desc: "[Insert detailed description of this practice area. Explain the types of cases handled, your firm's approach, and what clients can expect.]" },
-  { icon: Shield, title: "Litigation", desc: "[Insert detailed description of this practice area.]" },
-  { icon: Users, title: "Family Law", desc: "[Insert detailed description of this practice area.]" },
-  { icon: Briefcase, title: "Immigration", desc: "[Insert detailed description of this practice area.]" },
-  { icon: Building2, title: "Government & Regulatory Compliance", desc: "[Insert detailed description of this practice area.]" },
-  { icon: FileText, title: "Advisory", desc: "[Insert detailed description of this practice area.]" },
+  { icon: Shield, title: "Litigation", desc: "We represent and advise clients in disputes before courts and other relevant forums, providing strategic legal representation aimed at protecting their interests and achieving effective resolutions." },
+  { icon: Users, title: "Family Law", desc: "We provide sensitive and practical legal assistance in family-related matters, including divorce, child custody, maintenance, succession-related family disputes, and other issues affecting families and relationships." },
+  { icon: Briefcase, title: "Immigration", desc: "We offer legal guidance on immigration matters, including visas, work permits, residency, citizenship, and compliance with applicable immigration laws and regulations." },
+  { icon: Building2, title: "Government Regulatory Compliance", desc: "We assist individuals and businesses in understanding and complying with applicable laws, regulations, licensing requirements, and government policies, helping clients minimize regulatory risks and remain compliant." },
+  { icon: FileText, title: "Advisory", desc: "We provide tailored legal advice to individuals, businesses, and organizations, helping clients understand their legal rights and obligations, manage risks, make informed decisions, and achieve their objectives." },
 ];
 
 const PracticeAreas = () => {
