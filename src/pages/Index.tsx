@@ -6,11 +6,11 @@ import { useState, useEffect, useRef } from "react";
 
 const practiceAreas = [
   { icon: Scale, title: "Conveyancing", desc: "We provide comprehensive conveyancing services for the buying, selling, leasing, and transfer of property, ensuring that every transaction is legally sound, properly documented, and completed efficiently." },
-  { icon: Shield, title: "Litigation", desc: "\n" },
-  { icon: Briefcase, title: "Immigration", desc: "[Insert brief description]" },
-  { icon: Building2, title: "Government & Regulatory Compliance", desc: "[Insert brief description]" },
-  { icon: Users, title: "Family Law", desc: "[Insert brief description]" },
-  { icon: FileText, title: "Advisory", desc: "[Insert brief description]" },
+  { icon: Shield, title: "Litigation", desc: "We represent and advise clients in disputes before courts and other relevant forums, providing strategic legal representation aimed at protecting their interests and achieving effective resolutions." },
+  { icon: Briefcase, title: "Immigration", desc: "We offer legal guidance on immigration matters, including visas, work permits, residency, citizenship, and compliance with applicable immigration laws and regulations." },
+  { icon: Building2, title: "Government Regulatory Compliance", desc: "We assist individuals and businesses in understanding and complying with applicable laws, regulations, licensing requirements, and government policies, helping clients minimize regulatory risks and remain compliant." },
+  { icon: Users, title: "Family Law", desc: "We provide sensitive and practical legal assistance in family-related matters, including divorce, child custody, maintenance, succession-related family disputes, and other issues affecting families and relationships." },
+  { icon: FileText, title: "Advisory", desc: "We provide tailored legal advice to individuals, businesses, and organizations, helping clients understand their legal rights and obligations, manage risks, make informed decisions, and achieve their objectives." },
 ];
 
 const stats = [
@@ -208,8 +208,8 @@ const Index = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceAreas.map((area, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="group bg-card p-8 rounded-sm border border-border hover:border-gold/30 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
+              <ScrollReveal key={i} delay={i * 0.1} className="h-full">
+                <div className="group h-full flex flex-col bg-card p-8 rounded-sm border border-border hover:border-gold/30 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
                   <area.icon className="h-8 w-8 text-gold mb-6 transition-transform duration-300 group-hover:scale-110" />
                   <h3 className="text-lg font-serif font-semibold mb-3">{area.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{area.desc}</p>
