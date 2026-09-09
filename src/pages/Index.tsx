@@ -208,8 +208,8 @@ const Index = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceAreas.map((area, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="group bg-card p-8 rounded-sm border border-border hover:border-gold/30 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
+              <ScrollReveal key={i} delay={i * 0.1} className="h-full">
+                <div className="group h-full flex flex-col bg-card p-8 rounded-sm border border-border hover:border-gold/30 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
                   <area.icon className="h-8 w-8 text-gold mb-6 transition-transform duration-300 group-hover:scale-110" />
                   <h3 className="text-lg font-serif font-semibold mb-3">{area.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{area.desc}</p>
