@@ -4,7 +4,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { Scale, Shield, Briefcase, Building2, Users, FileText, Gavel, Landmark, ChevronDown } from "lucide-react";
 
 const areas = [
-  { icon: Scale, title: "Conveyancing", desc: "[Insert detailed description of this practice area. Explain the types of cases handled, your firm's approach, and what clients can expect.]" },
+  { icon: Scale, title: "Conveyancing", desc: "We provide comprehensive conveyancing services for the buying, selling, leasing, and transfer of property, ensuring that every transaction is legally sound, properly documented, and completed efficiently." },
   { icon: Shield, title: "Litigation", desc: "We represent and advise clients in disputes before courts and other relevant forums, providing strategic legal representation aimed at protecting their interests and achieving effective resolutions." },
   { icon: Users, title: "Family Law", desc: "We provide sensitive and practical legal assistance in family-related matters, including divorce, child custody, maintenance, succession-related family disputes, and other issues affecting families and relationships." },
   { icon: Briefcase, title: "Immigration", desc: "We offer legal guidance on immigration matters, including visas, work permits, residency, citizenship, and compliance with applicable immigration laws and regulations." },
