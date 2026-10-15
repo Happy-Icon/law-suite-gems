@@ -57,17 +57,21 @@ const Navbar = () => {
                 className={`relative text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-gold after:origin-right after:scale-x-0 after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${
                   location.pathname === link.path
                     ? "text-gold after:scale-x-100 after:origin-left"
-                    : "text-foreground/80"
+                    : scrolled
+                    ? "text-foreground/80"
+                    : "text-white/80"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <ThemeToggle />
+            <div className={scrolled ? "" : "text-white"}>
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className={`flex items-center gap-3 lg:hidden ${scrolled ? "" : "text-white"}`}>
             <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
