@@ -104,8 +104,9 @@ const Index = () => {
           
           <ScrollReveal delay={0.2}>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
-              Counsel That<br />
-              <span className="text-gold italic">Commands Respect</span>
+              Built On Proven Results<br />
+              and Trust,<br />
+              <span className="text-gold italic">Driven by Excellence</span>
             </h1>
           </ScrollReveal>
           

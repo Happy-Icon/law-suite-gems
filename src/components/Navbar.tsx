@@ -40,7 +40,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
             <span
-              className={`text-xl font-serif font-semibold tracking-wider transition-colors duration-300 ${
+              className={`text-3xl md:text-4xl font-serif font-semibold tracking-wider transition-colors duration-300 ${
                 scrolled ? "" : "text-white"
               }`}
             >
