@@ -115,12 +115,6 @@ const Index = () => {
           </ScrollReveal>
           
           <ScrollReveal delay={0.4}>
-            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 font-sans font-light leading-relaxed">
-              Built on proven results and trust, driven by excellence
-            </p>
-          </ScrollReveal>
-          
-          <ScrollReveal delay={0.5}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/contact"
