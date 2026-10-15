@@ -39,11 +39,12 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-3xl font-logo font-bold text-gold transition-transform duration-300 group-hover:scale-110">
-              &
-            </span>
-            <span className="text-xl font-serif font-semibold tracking-wider">
-              C <span className="text-gold">&</span> E
+            <span
+              className={`text-xl font-serif font-semibold tracking-wider transition-colors duration-300 ${
+                scrolled ? "" : "text-white"
+              }`}
+            >
+              C <span className="font-logo text-gold">&</span> E
             </span>
           </Link>
 
