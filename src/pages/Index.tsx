@@ -130,7 +130,7 @@ const Index = () => {
               </Link>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 px-8 py-4 border border-white/20 text-white font-medium text-sm uppercase tracking-wider rounded-sm hover:bg-white/5 transition-colors"
+                className="inline-flex items-center gap-2 px-8 py-4 border border-white/40 text-white font-medium text-sm uppercase tracking-wider rounded-sm hover:bg-white/10 transition-colors"
               >
                 Learn More
               </Link>

@@ -39,11 +39,12 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-3xl font-logo font-bold text-gold transition-transform duration-300 group-hover:scale-110">
-              &
-            </span>
-            <span className="text-xl font-serif font-semibold tracking-wider">
-              C <span className="text-gold">&</span> E
+            <span
+              className={`text-xl font-serif font-semibold tracking-wider transition-colors duration-300 ${
+                scrolled ? "" : "text-white"
+              }`}
+            >
+              C <span className="font-logo text-gold">&</span> E
             </span>
           </Link>
 
@@ -56,17 +57,21 @@ const Navbar = () => {
                 className={`relative text-sm font-medium tracking-wide uppercase transition-colors duration-300 hover:text-gold after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-gold after:origin-right after:scale-x-0 after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${
                   location.pathname === link.path
                     ? "text-gold after:scale-x-100 after:origin-left"
-                    : "text-foreground/80"
+                    : scrolled
+                    ? "text-foreground/80"
+                    : "text-white/80"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <ThemeToggle />
+            <div className={scrolled ? "" : "text-white"}>
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className={`flex items-center gap-3 lg:hidden ${scrolled ? "" : "text-white"}`}>
             <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}

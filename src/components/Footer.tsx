@@ -12,9 +12,8 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block mb-6">
-              <span className="text-4xl font-logo font-bold text-gold">&</span>
-              <p className="text-xl font-serif font-semibold tracking-wider mt-1">
-                C <span className="text-gold">&</span> E
+              <p className="text-2xl font-serif font-semibold tracking-wider">
+                C <span className="font-logo text-gold">&</span> E
               </p>
             </Link>
             <p className="text-sm text-primary-foreground/60 leading-relaxed">
