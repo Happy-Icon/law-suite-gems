@@ -14,16 +14,182 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          assigned_lawyer: string | null
+          client_email: string
+          client_name: string
+          client_phone: string
+          confirmation_sent_at: string | null
+          confirmed_at: string | null
+          created_at: string
+          id: string
+          notes: string
+          practice_area: string
+          preferred_date: string | null
+          preferred_time: string | null
+          reminder_sent_at: string | null
+          status: Database["public"]["Enums"]["appointment_status"]
+          updated_at: string
+        }
+        Insert: {
+          assigned_lawyer?: string | null
+          client_email: string
+          client_name: string
+          client_phone?: string
+          confirmation_sent_at?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          practice_area?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          reminder_sent_at?: string | null
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+        }
+        Update: {
+          assigned_lawyer?: string | null
+          client_email?: string
+          client_name?: string
+          client_phone?: string
+          confirmation_sent_at?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          practice_area?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          reminder_sent_at?: string | null
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_assigned_lawyer_fkey"
+            columns: ["assigned_lawyer"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      court_dates: {
+        Row: {
+          created_at: string
+          id: string
+          lawyer_id: string | null
+          matter_title: string
+          notes: string
+          reminder_lead_hours: number
+          reminder_sent_at: string | null
+          scheduled_at: string
+          updated_at: string
+          venue: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          lawyer_id?: string | null
+          matter_title: string
+          notes?: string
+          reminder_lead_hours?: number
+          reminder_sent_at?: string | null
+          scheduled_at: string
+          updated_at?: string
+          venue?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lawyer_id?: string | null
+          matter_title?: string
+          notes?: string
+          reminder_lead_hours?: number
+          reminder_sent_at?: string | null
+          scheduled_at?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "court_dates_lawyer_id_fkey"
+            columns: ["lawyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          title?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "lawyer" | "staff"
+      appointment_status:
+        | "pending"
+        | "confirmed"
+        | "rescheduled"
+        | "completed"
+        | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +316,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "lawyer", "staff"],
+      appointment_status: [
+        "pending",
+        "confirmed",
+        "rescheduled",
+        "completed",
+        "cancelled",
+      ],
+    },
   },
 } as const
