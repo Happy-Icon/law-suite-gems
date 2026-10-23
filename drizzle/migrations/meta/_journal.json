@@ -8,6 +8,13 @@
       "when": 1792748473962,
       "tag": "0000_lawfirm_booking_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792748498797,
+      "tag": "0001_staff_directory_fn",
+      "breakpoints": true
     }
   ]
 }

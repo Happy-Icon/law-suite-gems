@@ -181,6 +181,15 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      list_lawyers: {
+        Args: never
+        Returns: {
+          email: string
+          full_name: string
+          id: string
+          title: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "lawyer" | "staff"
