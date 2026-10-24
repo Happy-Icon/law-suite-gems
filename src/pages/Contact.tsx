@@ -21,18 +21,77 @@ const offices = [
 ];
 
 const Contact = () => {
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     practiceArea: "",
+    preferredDate: "",
+    preferredTime: "",
     message: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log(formData);
+    setSubmitting(true);
+
+    const { data, error } = await supabase
+      .from("appointments")
+      .insert({
+        client_name: formData.name.trim(),
+        client_email: formData.email.trim(),
+        client_phone: formData.phone.trim(),
+        practice_area: formData.practiceArea,
+        preferred_date: formData.preferredDate || null,
+        preferred_time: formData.preferredTime || null,
+        notes: formData.message,
+      })
+      .select("id")
+      .single();
+
+    setSubmitting(false);
+
+    if (error) {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again, or reach us directly using the contact details.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Confirmation email — sent in the background, never blocks the booking.
+    if (data?.id) {
+      supabase.functions
+        .invoke("send-transactional-email", {
+          body: {
+            templateName: "booking-confirmation",
+            recipientEmail: formData.email.trim(),
+            idempotencyKey: `booking-confirmation-${data.id}`,
+            templateData: {
+              name: formData.name.trim(),
+              practiceArea: formData.practiceArea || "General",
+              date: formData.preferredDate || null,
+              time: formData.preferredTime || null,
+            },
+          },
+        })
+        .catch(() => {});
+    }
+
+    setSubmitted(true);
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      practiceArea: "",
+      preferredDate: "",
+      preferredTime: "",
+      message: "",
+    });
   };
 
   return (
