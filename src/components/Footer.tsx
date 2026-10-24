@@ -86,6 +86,7 @@ const Footer = () => {
             <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-gold transition-colors">Disclaimer</a>
+            <Link to="/staff/login" className="hover:text-gold transition-colors">Staff Login</Link>
           </div>
         </div>
       </div>
