@@ -2,6 +2,8 @@ import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const offices = [
   {
@@ -21,18 +23,77 @@ const offices = [
 ];
 
 const Contact = () => {
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     practiceArea: "",
+    preferredDate: "",
+    preferredTime: "",
     message: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log(formData);
+    setSubmitting(true);
+
+    const { data, error } = await supabase
+      .from("appointments")
+      .insert({
+        client_name: formData.name.trim(),
+        client_email: formData.email.trim(),
+        client_phone: formData.phone.trim(),
+        practice_area: formData.practiceArea,
+        preferred_date: formData.preferredDate || null,
+        preferred_time: formData.preferredTime || null,
+        notes: formData.message,
+      })
+      .select("id")
+      .single();
+
+    setSubmitting(false);
+
+    if (error) {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again, or reach us directly using the contact details.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Confirmation email — sent in the background, never blocks the booking.
+    if (data?.id) {
+      supabase.functions
+        .invoke("send-transactional-email", {
+          body: {
+            templateName: "booking-confirmation",
+            recipientEmail: formData.email.trim(),
+            idempotencyKey: `booking-confirmation-${data.id}`,
+            templateData: {
+              name: formData.name.trim(),
+              practiceArea: formData.practiceArea || "General",
+              date: formData.preferredDate || null,
+              time: formData.preferredTime || null,
+            },
+          },
+        })
+        .catch(() => {});
+    }
+
+    setSubmitted(true);
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      practiceArea: "",
+      preferredDate: "",
+      preferredTime: "",
+      message: "",
+    });
   };
 
   return (
@@ -121,6 +182,31 @@ const Contact = () => {
                     </div>
                   </div>
 
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">
+                        Preferred Date <span className="text-muted-foreground font-normal">(optional)</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={formData.preferredDate}
+                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">
+                        Preferred Time <span className="text-muted-foreground font-normal">(optional)</span>
+                      </label>
+                      <input
+                        type="time"
+                        value={formData.preferredTime}
+                        onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
+                        className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-sm font-medium mb-2">Your Message</label>
                     <textarea
@@ -132,12 +218,19 @@ const Contact = () => {
                     />
                   </div>
 
+                  {submitted && (
+                    <p className="text-sm text-gold">
+                      Thank you — your request has been received. We'll confirm your appointment shortly.
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-8 py-4 gold-gradient text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 px-8 py-4 gold-gradient text-navy font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
-                    Send Message
+                    {submitting ? "Sending…" : "Send Message"}
                   </button>
                 </form>
               </ScrollReveal>
