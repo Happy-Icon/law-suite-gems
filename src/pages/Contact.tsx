@@ -63,23 +63,21 @@ const Contact = () => {
     }
 
     // Confirmation email — sent in the background, never blocks the booking.
-    if (data?.id) {
-      supabase.functions
-        .invoke("send-transactional-email", {
-          body: {
-            templateName: "booking-confirmation",
-            recipientEmail: formData.email.trim(),
-            idempotencyKey: `booking-confirmation-${data.id}`,
-            templateData: {
-              name: formData.name.trim(),
-              practiceArea: formData.practiceArea || "General",
-              date: formData.preferredDate || null,
-              time: formData.preferredTime || null,
-            },
+    supabase.functions
+      .invoke("send-transactional-email", {
+        body: {
+          templateName: "booking-confirmation",
+          recipientEmail: formData.email.trim(),
+          idempotencyKey: confirmationKey,
+          templateData: {
+            name: formData.name.trim(),
+            practiceArea: formData.practiceArea || "General",
+            date: formData.preferredDate || null,
+            time: formData.preferredTime || null,
           },
-        })
-        .catch(() => {});
-    }
+        },
+      })
+      .catch(() => {});
 
     setSubmitted(true);
     setFormData({
