@@ -3,6 +3,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { Bell, ChevronDown, Loader2, MapPin, Plus, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+
+type CourtDateUpdate = Database["public"]["Tables"]["court_dates"]["Update"];
+type CourtDateInsert = Database["public"]["Tables"]["court_dates"]["Insert"];
 
 type CourtDate = {
   id: string;
@@ -58,7 +62,7 @@ const CourtDatesPanel = ({ isAdmin }: { isAdmin: boolean }) => {
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["court-dates"] });
 
   const create = useMutation({
-    mutationFn: async (payload: Record<string, unknown>) => {
+    mutationFn: async (payload: CourtDateInsert) => {
       const { error } = await supabase.from("court_dates").insert(payload);
       if (error) throw error;
     },
@@ -70,7 +74,7 @@ const CourtDatesPanel = ({ isAdmin }: { isAdmin: boolean }) => {
   });
 
   const update = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: CourtDateUpdate }) => {
       const { error } = await supabase.from("court_dates").update(patch).eq("id", id);
       if (error) throw error;
     },

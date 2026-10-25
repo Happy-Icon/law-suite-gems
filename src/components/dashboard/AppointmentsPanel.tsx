@@ -3,7 +3,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { CalendarDays, ChevronDown, Clock, Loader2, Mail, Phone, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 import { appointmentInstantUtc } from "@/lib/reminder-window";
+
+type AppointmentUpdate = Database["public"]["Tables"]["appointments"]["Update"];
 
 type Appointment = {
   id: string;
@@ -64,7 +67,7 @@ const AppointmentsPanel = ({ isAdmin }: { isAdmin: boolean }) => {
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["appointments"] });
 
   const update = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: AppointmentUpdate }) => {
       const { error } = await supabase.from("appointments").update(patch).eq("id", id);
       if (error) throw error;
     },
