@@ -40,19 +40,16 @@ const Contact = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    const { data, error } = await supabase
-      .from("appointments")
-      .insert({
-        client_name: formData.name.trim(),
-        client_email: formData.email.trim(),
-        client_phone: formData.phone.trim(),
-        practice_area: formData.practiceArea,
-        preferred_date: formData.preferredDate || null,
-        preferred_time: formData.preferredTime || null,
-        notes: formData.message,
-      })
-      .select("id")
-      .single();
+    const confirmationKey = `booking-${formData.email.trim()}-${Date.now()}`;
+    const { error } = await supabase.from("appointments").insert({
+      client_name: formData.name.trim(),
+      client_email: formData.email.trim(),
+      client_phone: formData.phone.trim(),
+      practice_area: formData.practiceArea,
+      preferred_date: formData.preferredDate || null,
+      preferred_time: formData.preferredTime || null,
+      notes: formData.message,
+    });
 
     setSubmitting(false);
 
@@ -66,23 +63,21 @@ const Contact = () => {
     }
 
     // Confirmation email — sent in the background, never blocks the booking.
-    if (data?.id) {
-      supabase.functions
-        .invoke("send-transactional-email", {
-          body: {
-            templateName: "booking-confirmation",
-            recipientEmail: formData.email.trim(),
-            idempotencyKey: `booking-confirmation-${data.id}`,
-            templateData: {
-              name: formData.name.trim(),
-              practiceArea: formData.practiceArea || "General",
-              date: formData.preferredDate || null,
-              time: formData.preferredTime || null,
-            },
+    supabase.functions
+      .invoke("send-transactional-email", {
+        body: {
+          templateName: "booking-confirmation",
+          recipientEmail: formData.email.trim(),
+          idempotencyKey: confirmationKey,
+          templateData: {
+            name: formData.name.trim(),
+            practiceArea: formData.practiceArea || "General",
+            date: formData.preferredDate || null,
+            time: formData.preferredTime || null,
           },
-        })
-        .catch(() => {});
-    }
+        },
+      })
+      .catch(() => {});
 
     setSubmitted(true);
     setFormData({
