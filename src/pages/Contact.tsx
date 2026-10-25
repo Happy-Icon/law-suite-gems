@@ -40,19 +40,16 @@ const Contact = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    const { data, error } = await supabase
-      .from("appointments")
-      .insert({
-        client_name: formData.name.trim(),
-        client_email: formData.email.trim(),
-        client_phone: formData.phone.trim(),
-        practice_area: formData.practiceArea,
-        preferred_date: formData.preferredDate || null,
-        preferred_time: formData.preferredTime || null,
-        notes: formData.message,
-      })
-      .select("id")
-      .single();
+    const confirmationKey = `booking-${formData.email.trim()}-${Date.now()}`;
+    const { error } = await supabase.from("appointments").insert({
+      client_name: formData.name.trim(),
+      client_email: formData.email.trim(),
+      client_phone: formData.phone.trim(),
+      practice_area: formData.practiceArea,
+      preferred_date: formData.preferredDate || null,
+      preferred_time: formData.preferredTime || null,
+      notes: formData.message,
+    });
 
     setSubmitting(false);
 
