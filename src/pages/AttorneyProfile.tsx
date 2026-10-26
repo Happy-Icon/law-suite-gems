@@ -13,6 +13,7 @@ import {
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { attorneys } from "@/data/attorneys";
+import cynthiaPhoto from "@/assets/cynthia-wambua.jpg.asset.json";
 
 const AttorneyProfile = () => {
   const { id } = useParams<{ id: string }>();
@@ -55,12 +56,16 @@ const AttorneyProfile = () => {
                 <div className="sticky top-32">
                   {/* Photo */}
                   <div className="aspect-[3/4] bg-muted rounded-sm overflow-hidden border border-border shadow-xl mb-8">
+                    {attorney.id === "cynthia-wambua" ? (
+                      <img src={cynthiaPhoto.url} alt="Cynthia Wambua, Partner" className="w-full h-full object-cover object-top" />
+                    ) : (
                     <div className="h-full flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">
                         <span className="text-7xl font-logo font-bold text-gold/15">&</span>
                         <p className="text-xs mt-3">[Insert Photo]</p>
                       </div>
                     </div>
+                    )}
                   </div>
 
                   {/* Action Buttons */}

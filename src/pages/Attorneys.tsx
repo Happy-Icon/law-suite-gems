@@ -3,6 +3,7 @@ import { ArrowRight, Mail, Phone } from "lucide-react";
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { attorneys } from "@/data/attorneys";
+import cynthiaPhoto from "@/assets/cynthia-wambua.jpg.asset.json";
 
 const Attorneys = () => {
   return (
@@ -39,12 +40,16 @@ const Attorneys = () => {
                 >
                   {/* Photo placeholder */}
                   <div className="aspect-[3/4] bg-muted relative overflow-hidden">
+                    {attorney.id === "cynthia-wambua" ? (
+                      <img src={cynthiaPhoto.url} alt="Cynthia Wambua, Partner" className="absolute inset-0 w-full h-full object-cover object-top" />
+                    ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">
                         <span className="text-6xl font-logo font-bold text-gold/15">&</span>
                         <p className="text-xs mt-3">[Insert Photo]</p>
                       </div>
                     </div>
+                    )}
                     {/* Hover overlay */}
                     <div className="absolute inset-0 bg-foreground/85 dark:bg-background/90 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center p-8">
                       <div className="text-center text-background dark:text-foreground transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
