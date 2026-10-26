@@ -3,7 +3,7 @@ import { ArrowRight, Mail, Phone } from "lucide-react";
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { attorneys } from "@/data/attorneys";
-import cynthiaPhoto from "@/assets/cynthia-wambua.jpg.asset.json";
+const cynthiaPhotoUrl = "/images/cynthia-wambua.jpg";
 
 const Attorneys = () => {
   return (
