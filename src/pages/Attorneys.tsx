@@ -41,7 +41,7 @@ const Attorneys = () => {
                   {/* Photo placeholder */}
                   <div className="aspect-[3/4] bg-muted relative overflow-hidden">
                     {attorney.id === "cynthia-wambua" ? (
-                      <img src={cynthiaPhoto.url} alt="Cynthia Wambua, Partner" className="absolute inset-0 w-full h-full object-cover object-top" />
+                      <img src={cynthiaPhotoUrl} alt="Cynthia Wambua, Partner" className="absolute inset-0 w-full h-full object-cover object-top" />
                     ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">

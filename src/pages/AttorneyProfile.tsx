@@ -57,7 +57,7 @@ const AttorneyProfile = () => {
                   {/* Photo */}
                   <div className="aspect-[3/4] bg-muted rounded-sm overflow-hidden border border-border shadow-xl mb-8">
                     {attorney.id === "cynthia-wambua" ? (
-                      <img src={cynthiaPhoto.url} alt="Cynthia Wambua, Partner" className="w-full h-full object-cover object-top" />
+                      <img src={cynthiaPhotoUrl} alt="Cynthia Wambua, Partner" className="w-full h-full object-cover object-top" />
                     ) : (
                     <div className="h-full flex items-center justify-center text-muted-foreground/40">
                       <div className="text-center">
