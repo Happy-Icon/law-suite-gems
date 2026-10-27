@@ -114,7 +114,7 @@ const AttorneyProfile = () => {
                     <h2 className="text-xl font-serif font-semibold">Biography</h2>
                   </div>
                   <div className="pl-8 border-l-2 border-gold/20">
-                    <p className="text-muted-foreground leading-relaxed text-[15px]">
+                    <p className="text-muted-foreground leading-relaxed text-[15px] whitespace-pre-line">
                       {attorney.bio}
                     </p>
                   </div>
@@ -158,7 +158,7 @@ const AttorneyProfile = () => {
                         <div>
                           <p className="font-semibold text-sm">{edu.degree}</p>
                           <p className="text-sm text-muted-foreground">
-                            {edu.institution} — {edu.year}
+                            {edu.year ? `${edu.institution} — ${edu.year}` : edu.institution}
                           </p>
                         </div>
                       </div>
@@ -189,16 +189,18 @@ const AttorneyProfile = () => {
               </ScrollReveal>
 
               {/* Credentials */}
-              <ScrollReveal delay={0.3}>
-                <div className="mb-12 p-6 bg-secondary rounded-sm border border-border">
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-3">
-                    Awards & Recognition
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {attorney.credentials}
-                  </p>
-                </div>
-              </ScrollReveal>
+              {attorney.credentials && (
+                <ScrollReveal delay={0.3}>
+                  <div className="mb-12 p-6 bg-secondary rounded-sm border border-border">
+                    <h3 className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-3">
+                      Awards & Recognition
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {attorney.credentials}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              )}
 
               {/* Prev / Next Navigation */}
               <ScrollReveal delay={0.35}>
