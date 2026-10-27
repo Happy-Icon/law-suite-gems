@@ -189,16 +189,18 @@ const AttorneyProfile = () => {
               </ScrollReveal>
 
               {/* Credentials */}
-              <ScrollReveal delay={0.3}>
-                <div className="mb-12 p-6 bg-secondary rounded-sm border border-border">
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-3">
-                    Awards & Recognition
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {attorney.credentials}
-                  </p>
-                </div>
-              </ScrollReveal>
+              {attorney.credentials && (
+                <ScrollReveal delay={0.3}>
+                  <div className="mb-12 p-6 bg-secondary rounded-sm border border-border">
+                    <h3 className="text-sm font-sans font-semibold uppercase tracking-widest text-gold mb-3">
+                      Awards & Recognition
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {attorney.credentials}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              )}
 
               {/* Prev / Next Navigation */}
               <ScrollReveal delay={0.35}>
