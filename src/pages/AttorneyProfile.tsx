@@ -114,7 +114,7 @@ const AttorneyProfile = () => {
                     <h2 className="text-xl font-serif font-semibold">Biography</h2>
                   </div>
                   <div className="pl-8 border-l-2 border-gold/20">
-                    <p className="text-muted-foreground leading-relaxed text-[15px]">
+                    <p className="text-muted-foreground leading-relaxed text-[15px] whitespace-pre-line">
                       {attorney.bio}
                     </p>
                   </div>
@@ -158,7 +158,7 @@ const AttorneyProfile = () => {
                         <div>
                           <p className="font-semibold text-sm">{edu.degree}</p>
                           <p className="text-sm text-muted-foreground">
-                            {edu.institution} — {edu.year}
+                            {edu.year ? `${edu.institution} — ${edu.year}` : edu.institution}
                           </p>
                         </div>
                       </div>
