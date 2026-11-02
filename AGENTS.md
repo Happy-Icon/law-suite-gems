@@ -9,7 +9,9 @@ React 18 + Vite 5 SPA (React Router), Tailwind v3, TanStack Query. Backend is Lo
 ## Access control
 - Roles live ONLY in `public.user_roles` (enum `app_role`: admin/lawyer/staff), checked through the security-definer functions `public.has_role()` and `public.is_staff()`. Never store roles on `profiles` or derive them from user metadata.
 - `appointments`: visitors (anon) may insert only — do NOT chain `.select()` onto an anon insert (PostgREST `return=representation` re-checks SELECT under RLS and fails 401/42501). Staff read/update via `is_staff`; delete is admin-only.
-- `court_dates`: read via `is_staff`; insert/update/delete admin-only.
+- `court_dates`: read via `is_staff`; insert/update/delete admin-only. Multi-reminder support lives in `court_date_reminders` (one row per lead window, unique per court date + lead hours); the send-reminders job migrates to it in the reminders stage.
+- Server-side booking protection (triggers on `appointments`): `validate_appointment` (name/email/length checks, past-date block for anon, max 5 pending requests per email per 24h) and `guard_appointment_slot` (blocks two confirmed/rescheduled appointments with the same lawyer, date and time). Keep error messages client-friendly.
+- `lawyer_availability` (weekly windows per lawyer, staff read / admin write), `app_settings` (admin-only key/value config for reminder timings), `audit_log` (append-only, admin read, populated by the `record_audit` security-definer trigger on appointments, court_dates and user_roles).
 - Granting admin/lawyer/staff roles is a database operation (`user_roles`), done from chat or the backend UI, not from client code.
 
 ## Scheduled reminders
