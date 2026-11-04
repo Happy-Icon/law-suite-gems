@@ -26,6 +26,7 @@ export const attorneys: Attorney[] = [
     education: [
       { degree: "Bachelor of Laws (LL.B)", institution: "Moi University", year: "2015" },
       { degree: "Postgraduate Diploma in Law", institution: "Kenya School of Law", year: "" },
+      { degree: "Master of Laws (LL.M)", institution: "Daystar University", year: "Ongoing" },
     ],
     barAdmissions: [
       "Advocate of the High Court of Kenya",
