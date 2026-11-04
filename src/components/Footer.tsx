@@ -48,7 +48,11 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="h-4 w-4 mt-0.5 text-gold" />
-                <span className="text-sm text-primary-foreground/60">[Insert Phone Number]</span>
+                <div className="text-sm text-primary-foreground/60">
+                  <p>Office: <a href="tel:+254757199141" className="hover:text-gold transition-colors">+254 757 199 141</a></p>
+                  <p>Cynthia Wambua: <a href="tel:+254708512408" className="hover:text-gold transition-colors">+254 708 512 408</a></p>
+                  <p>Ezra Nyariki: <a href="tel:+254704285692" className="hover:text-gold transition-colors">+254 704 285 692</a></p>
+                </div>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 mt-0.5 text-gold" />
@@ -56,7 +60,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-gold" />
-                <span className="text-sm text-primary-foreground/60">[Insert Office Address]</span>
+                <span className="text-sm text-primary-foreground/60">5597-80401, Diani Beach, Kenya.</span>
               </li>
             </ul>
           </div>

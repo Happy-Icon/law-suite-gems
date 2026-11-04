@@ -7,17 +7,10 @@ import { useToast } from "@/hooks/use-toast";
 
 const offices = [
   {
-    city: "[City Name 1]",
-    address: "[Insert Full Address Line 1]",
-    address2: "[Insert Full Address Line 2]",
-    phone: "[Insert Phone]",
-    email: "[Insert Email]",
-  },
-  {
-    city: "[City Name 2]",
-    address: "[Insert Full Address Line 1]",
-    address2: "[Insert Full Address Line 2]",
-    phone: "[Insert Phone]",
+    city: "Diani Beach",
+    address: "5597-80401",
+    address2: "Diani Beach, Kenya",
+    phone: "+254 757 199 141",
     email: "[Insert Email]",
   },
 ];
@@ -248,8 +241,23 @@ const Contact = () => {
                     <div className="flex items-start gap-4 p-5 bg-secondary rounded-sm">
                       <Phone className="h-5 w-5 text-gold mt-0.5" />
                       <div>
-                        <p className="text-sm font-semibold mb-1">Phone</p>
-                        <p className="text-sm text-muted-foreground">[Insert Phone Number]</p>
+                        <p className="text-sm font-semibold mb-1">Office Telephone</p>
+                        <a href="tel:+254757199141" className="text-sm text-muted-foreground hover:text-gold transition-colors">
+                          +254 757 199 141
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-4 p-5 bg-secondary rounded-sm">
+                      <Phone className="h-5 w-5 text-gold mt-0.5" />
+                      <div>
+                        <p className="text-sm font-semibold mb-1">Advocate Contacts</p>
+                        <p className="text-sm text-muted-foreground">
+                          <a href="tel:+254708512408" className="hover:text-gold transition-colors">Cynthia Wambua — +254 708 512 408</a>
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          <a href="tel:+254704285692" className="hover:text-gold transition-colors">Ezra Nyariki — +254 704 285 692</a>
+                        </p>
                       </div>
                     </div>
 
@@ -265,7 +273,8 @@ const Contact = () => {
                       <Clock className="h-5 w-5 text-gold mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold mb-1">Office Hours</p>
-                        <p className="text-sm text-muted-foreground">[Insert Office Hours]</p>
+                        <p className="text-sm text-muted-foreground">Monday – Friday</p>
+                        <p className="text-sm text-muted-foreground">8am – 5pm</p>
                       </div>
                     </div>
                   </div>
@@ -306,7 +315,9 @@ const Contact = () => {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="h-4 w-4 text-gold" />
-                      <span className="text-sm text-muted-foreground">{office.phone}</span>
+                      <a href={`tel:${office.phone.replace(/\s+/g, "")}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">
+                        {office.phone}
+                      </a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="h-4 w-4 text-gold" />
