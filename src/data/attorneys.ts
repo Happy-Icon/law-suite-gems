@@ -58,7 +58,7 @@ export const attorneys: Attorney[] = [
     ],
     credentials: "",
     email: "[Insert Email]",
-    phone: "[Insert Phone]",
+    phone: "+254 708 512 408",
   },
   {
     id: "associate-1",
@@ -78,6 +78,6 @@ export const attorneys: Attorney[] = [
     ],
     credentials: "[Insert Awards, Honors, Publications]",
     email: "[Insert Email]",
-    phone: "[Insert Phone]",
+    phone: "+254 704 285 692",
   },
 ];

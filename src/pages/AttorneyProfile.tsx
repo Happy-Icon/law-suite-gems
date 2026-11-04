@@ -80,10 +80,13 @@ const AttorneyProfile = () => {
                       Contact {attorney.name.split(" ")[0] === "[Attorney" ? "Attorney" : attorney.name.split(" ")[0]}
                     </Link>
                     {attorney.phone ? (
-                    <button className="flex items-center justify-center gap-2 w-full px-6 py-3.5 border border-border text-foreground font-semibold text-sm uppercase tracking-wider rounded-sm hover:border-gold/30 hover:text-gold transition-all">
+                    <a
+                      href={`tel:${attorney.phone.replace(/\s+/g, "")}`}
+                      className="flex items-center justify-center gap-2 w-full px-6 py-3.5 border border-border text-foreground font-semibold text-sm uppercase tracking-wider rounded-sm hover:border-gold/30 hover:text-gold transition-all"
+                    >
                       <Phone className="h-4 w-4" />
                       {attorney.phone}
-                    </button>
+                    </a>
                     ) : null}
                     <button className="flex items-center justify-center gap-2 w-full px-6 py-3.5 border border-border text-foreground font-semibold text-sm uppercase tracking-wider rounded-sm hover:border-gold/30 hover:text-gold transition-all">
                       <Download className="h-4 w-4" />
