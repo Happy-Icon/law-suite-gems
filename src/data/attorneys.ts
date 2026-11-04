@@ -34,7 +34,7 @@ export const attorneys: Attorney[] = [
     ],
     credentials: "",
     email: "",
-    phone: "",
+    phone: "+254 704 285 692",
   },
   {
     id: "cynthia-wambua",
@@ -78,6 +78,6 @@ export const attorneys: Attorney[] = [
     ],
     credentials: "[Insert Awards, Honors, Publications]",
     email: "[Insert Email]",
-    phone: "+254 704 285 692",
+    phone: "[Insert Phone]",
   },
 ];
