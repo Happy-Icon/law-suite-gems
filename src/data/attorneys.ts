@@ -22,6 +22,7 @@ export const attorneys: Attorney[] = [
       "Employment & Labour Relations",
       "Corporate & Commercial Law",
       "Probate & Administration",
+      "Real Estate & Conveyancing",
     ],
     education: [
       { degree: "Bachelor of Laws (LL.B)", institution: "Moi University", year: "2015" },
