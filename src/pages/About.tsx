@@ -47,7 +47,6 @@ const About = () => {
                 <div className="aspect-[4/5] bg-muted rounded-sm overflow-hidden">
                   <img src="/images/about-firm.jpg" alt="C & E Law LLP" className="absolute inset-0 w-full h-full object-cover" />
                 </div>
-                <div className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-gold/30 rounded-sm" />
               </div>
             </ScrollReveal>
 
