@@ -1,6 +1,7 @@
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Target, Eye, Heart, Award } from "lucide-react";
+import aboutFirmImage from "@/assets/about-firm.jpg.asset.json";
 
 const values = [
   { icon: Target, title: "Precision", desc: "[Insert value description — How your firm approaches every case with meticulous attention to detail]" },
@@ -45,12 +46,7 @@ const About = () => {
             <ScrollReveal direction="left">
               <div className="relative">
                 <div className="aspect-[4/5] bg-muted rounded-sm overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center text-muted-foreground/40">
-                      <span className="text-6xl font-logo font-bold text-gold/20">&</span>
-                      <p className="text-sm mt-4">[Insert Firm Photo]</p>
-                    </div>
-                  </div>
+                  <img src={aboutFirmImage.url} alt="C & E Law LLP" className="absolute inset-0 w-full h-full object-cover" />
                 </div>
                 <div className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-gold/30 rounded-sm" />
               </div>
