@@ -77,7 +77,7 @@ export const attorneys: Attorney[] = [
       "[Insert Bar Admission 1]",
     ],
     credentials: "[Insert Awards, Honors, Publications]",
-    email: "[Insert Email]",
+    email: "info@celawllp.com",
     phone: "[Insert Phone]",
   },
 ];

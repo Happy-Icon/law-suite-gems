@@ -1,0 +1,1 @@
+- [x] Set the future Associate profile email to info@celawllp.com and verify the profile contact link.
