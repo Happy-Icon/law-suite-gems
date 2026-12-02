@@ -11,7 +11,7 @@ const offices = [
     address: "5597-80401",
     address2: "Diani Beach, Kenya",
     phone: "+254 757 199 141",
-    email: "[Insert Email]",
+    email: "info@celawllp.com",
   },
 ];
 
@@ -256,7 +256,13 @@ const Contact = () => {
                           <a href="tel:+254708512408" className="hover:text-gold transition-colors">Cynthia Wambua — +254 708 512 408</a>
                         </p>
                         <p className="text-sm text-muted-foreground">
+                          <a href="mailto:wambua@celawllp.com" className="hover:text-gold transition-colors">wambua@celawllp.com</a>
+                        </p>
+                        <p className="text-sm text-muted-foreground">
                           <a href="tel:+254704285692" className="hover:text-gold transition-colors">Ezra Nyariki — +254 704 285 692</a>
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          <a href="mailto:nyariki@celawllp.com" className="hover:text-gold transition-colors">nyariki@celawllp.com</a>
                         </p>
                       </div>
                     </div>
@@ -265,7 +271,7 @@ const Contact = () => {
                       <Mail className="h-5 w-5 text-gold mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold mb-1">Email</p>
-                        <p className="text-sm text-muted-foreground">[Insert Email Address]</p>
+                        <a href="mailto:info@celawllp.com" className="text-sm text-muted-foreground hover:text-gold transition-colors">info@celawllp.com</a>
                       </div>
                     </div>
 
@@ -321,7 +327,7 @@ const Contact = () => {
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="h-4 w-4 text-gold" />
-                      <span className="text-sm text-muted-foreground">{office.email}</span>
+                      <a href={`mailto:${office.email}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">{office.email}</a>
                     </div>
                   </div>
                 </div>

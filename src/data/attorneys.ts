@@ -33,7 +33,7 @@ export const attorneys: Attorney[] = [
       "Advocate of the High Court of Kenya",
     ],
     credentials: "",
-    email: "",
+    email: "nyariki@celawllp.com",
     phone: "+254 704 285 692",
   },
   {
@@ -57,7 +57,7 @@ export const attorneys: Attorney[] = [
       "Advocate of the High Court of Kenya",
     ],
     credentials: "",
-    email: "[Insert Email]",
+    email: "wambua@celawllp.com",
     phone: "+254 708 512 408",
   },
   {

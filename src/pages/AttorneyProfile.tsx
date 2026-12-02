@@ -72,13 +72,23 @@ const AttorneyProfile = () => {
 
                   {/* Action Buttons */}
                   <div className="space-y-3">
-                    <Link
-                      to="/contact"
-                      className="flex items-center justify-center gap-2 w-full px-6 py-3.5 gold-gradient text-primary font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
-                    >
-                      <Mail className="h-4 w-4" />
-                      Contact {attorney.name.split(" ")[0] === "[Attorney" ? "Attorney" : attorney.name.split(" ")[0]}
-                    </Link>
+                    {attorney.email.includes("@") ? (
+                      <a
+                        href={`mailto:${attorney.email}`}
+                        className="flex items-center justify-center gap-2 w-full px-6 py-3.5 gold-gradient text-primary font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
+                      >
+                        <Mail className="h-4 w-4" />
+                        Contact {attorney.name.split(" ")[0] === "[Attorney" ? "Attorney" : attorney.name.split(" ")[0]}
+                      </a>
+                    ) : (
+                      <Link
+                        to="/contact"
+                        className="flex items-center justify-center gap-2 w-full px-6 py-3.5 gold-gradient text-primary font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
+                      >
+                        <Mail className="h-4 w-4" />
+                        Contact {attorney.name.split(" ")[0] === "[Attorney" ? "Attorney" : attorney.name.split(" ")[0]}
+                      </Link>
+                    )}
                     {attorney.phone ? (
                     <a
                       href={`tel:${attorney.phone.replace(/\s+/g, "")}`}
@@ -109,7 +119,9 @@ const AttorneyProfile = () => {
                     {attorney.name}
                   </h1>
                   <div className="w-16 h-[2px] gold-gradient mb-6" />
-                  {attorney.email ? <p className="text-sm text-muted-foreground">{attorney.email}</p> : null}
+                  {attorney.email.includes("@") ? (
+                    <a href={`mailto:${attorney.email}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">{attorney.email}</a>
+                  ) : attorney.email ? <p className="text-sm text-muted-foreground">{attorney.email}</p> : null}
                 </div>
               </ScrollReveal>
 
