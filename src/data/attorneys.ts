@@ -1,3 +1,5 @@
+import { advocateEmailConfiguration } from "@/lib/email-config";
+
 export interface Attorney {
   id: string;
   name: string;
@@ -33,7 +35,7 @@ export const attorneys: Attorney[] = [
       "Advocate of the High Court of Kenya",
     ],
     credentials: "",
-    email: "nyariki@celawllp.com",
+    email: advocateEmailConfiguration["ezra-nyariki"].address,
     phone: "+254 704 285 692",
   },
   {
@@ -57,7 +59,7 @@ export const attorneys: Attorney[] = [
       "Advocate of the High Court of Kenya",
     ],
     credentials: "",
-    email: "wambua@celawllp.com",
+    email: advocateEmailConfiguration["cynthia-wambua"].address,
     phone: "+254 708 512 408",
   },
   {
@@ -77,7 +79,7 @@ export const attorneys: Attorney[] = [
       "[Insert Bar Admission 1]",
     ],
     credentials: "[Insert Awards, Honors, Publications]",
-    email: "info@celawllp.com",
+    email: advocateEmailConfiguration["associate-1"].address,
     phone: "[Insert Phone]",
   },
 ];

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { firmEmailConfiguration } from "@/lib/email-config";
 
 const Footer = () => {
   return (
@@ -56,7 +57,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 mt-0.5 text-gold" />
-                <a href="mailto:info@celawllp.com" className="text-sm text-primary-foreground/60 hover:text-gold transition-colors">info@celawllp.com</a>
+                <a href={`mailto:${firmEmailConfiguration.generalInquiries}`} className="text-sm text-primary-foreground/60 hover:text-gold transition-colors">{firmEmailConfiguration.generalInquiries}</a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-gold" />

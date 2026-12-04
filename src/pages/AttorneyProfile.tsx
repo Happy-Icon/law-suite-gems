@@ -13,6 +13,7 @@ import {
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
 import { attorneys } from "@/data/attorneys";
+import { createAdvocateEmailLink } from "@/lib/email-config";
 const cynthiaPhotoUrl = "/images/cynthia-wambua.jpg";
 
 const AttorneyProfile = () => {
@@ -74,7 +75,7 @@ const AttorneyProfile = () => {
                   <div className="space-y-3">
                     {attorney.email.includes("@") ? (
                       <a
-                        href={`mailto:${attorney.email}`}
+                        href={createAdvocateEmailLink(attorney.email)}
                         className="flex items-center justify-center gap-2 w-full px-6 py-3.5 gold-gradient text-primary font-semibold text-sm uppercase tracking-wider rounded-sm hover:opacity-90 transition-opacity"
                       >
                         <Mail className="h-4 w-4" />
@@ -120,7 +121,7 @@ const AttorneyProfile = () => {
                   </h1>
                   <div className="w-16 h-[2px] gold-gradient mb-6" />
                   {attorney.email.includes("@") ? (
-                    <a href={`mailto:${attorney.email}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">{attorney.email}</a>
+                    <a href={createAdvocateEmailLink(attorney.email)} className="text-sm text-muted-foreground hover:text-gold transition-colors">{attorney.email}</a>
                   ) : attorney.email ? <p className="text-sm text-muted-foreground">{attorney.email}</p> : null}
                 </div>
               </ScrollReveal>

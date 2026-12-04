@@ -4,6 +4,8 @@ import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { advocateEmailConfiguration, createAdvocateEmailLink, firmEmailConfiguration } from "@/lib/email-config";
+import { consultationPracticeAreas, consultationRequestSchema } from "@/lib/consultation-request";
 
 const offices = [
   {
@@ -11,7 +13,7 @@ const offices = [
     address: "5597-80401",
     address2: "Diani Beach, Kenya",
     phone: "+254 757 199 141",
-    email: "info@celawllp.com",
+    email: firmEmailConfiguration.generalInquiries,
   },
 ];
 
@@ -31,17 +33,28 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validatedRequest = consultationRequestSchema.safeParse(formData);
+    if (!validatedRequest.success) {
+      toast({
+        title: "Please check your details",
+        description: "Complete each required field with valid information, then try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const request = validatedRequest.data;
     setSubmitting(true);
 
-    const confirmationKey = `booking-${formData.email.trim()}-${Date.now()}`;
+    const confirmationKey = `booking-${request.email}-${Date.now()}`;
     const { error } = await supabase.from("appointments").insert({
-      client_name: formData.name.trim(),
-      client_email: formData.email.trim(),
-      client_phone: formData.phone.trim(),
-      practice_area: formData.practiceArea,
-      preferred_date: formData.preferredDate || null,
-      preferred_time: formData.preferredTime || null,
-      notes: formData.message,
+      client_name: request.name,
+      client_email: request.email,
+      client_phone: request.phone,
+      practice_area: request.practiceArea,
+      preferred_date: request.preferredDate || null,
+      preferred_time: request.preferredTime || null,
+      notes: request.message,
     });
 
     setSubmitting(false);
@@ -60,13 +73,13 @@ const Contact = () => {
       .invoke("send-transactional-email", {
         body: {
           templateName: "booking-confirmation",
-          recipientEmail: formData.email.trim(),
+          recipientEmail: request.email,
           idempotencyKey: confirmationKey,
           templateData: {
-            name: formData.name.trim(),
-            practiceArea: formData.practiceArea || "General",
-            date: formData.preferredDate || null,
-            time: formData.preferredTime || null,
+            name: request.name,
+            practiceArea: request.practiceArea,
+            date: request.preferredDate || null,
+            time: request.preferredTime || null,
           },
         },
       })
@@ -125,6 +138,9 @@ const Contact = () => {
                       <label className="block text-sm font-medium mb-2">Full Name</label>
                       <input
                         type="text"
+                        required
+                        maxLength={120}
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
@@ -135,6 +151,9 @@ const Contact = () => {
                       <label className="block text-sm font-medium mb-2">Email Address</label>
                       <input
                         type="email"
+                        required
+                        maxLength={255}
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
@@ -148,6 +167,9 @@ const Contact = () => {
                       <label className="block text-sm font-medium mb-2">Phone Number</label>
                       <input
                         type="tel"
+                        required
+                        maxLength={40}
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
@@ -155,17 +177,15 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2">Practice Area</label>
+                      <label className="block text-sm font-medium mb-2">Area of Legal Assistance</label>
                       <select
+                        required
                         value={formData.practiceArea}
                         onChange={(e) => setFormData({ ...formData, practiceArea: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
                       >
                         <option value="">Select a practice area</option>
-                        <option>Conveyancing</option>
-                        <option>Litigation</option>
-                        <option>Family Law</option>
-                        <option>Advisory</option>
+                        {consultationPracticeAreas.map((area) => <option key={area}>{area}</option>)}
                       </select>
                     </div>
                   </div>
@@ -196,8 +216,10 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">Your Message</label>
+                    <label className="block text-sm font-medium mb-2">Brief Description of Your Legal Matter</label>
                     <textarea
+                      required
+                      maxLength={4000}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       rows={6}
@@ -208,7 +230,7 @@ const Contact = () => {
 
                   {submitted && (
                     <p className="text-sm text-gold">
-                      Thank you — your request has been received. We'll confirm your appointment shortly.
+                      Thank you — your inquiry has been received. The firm will respond as soon as possible.
                     </p>
                   )}
 
@@ -256,13 +278,13 @@ const Contact = () => {
                           <a href="tel:+254708512408" className="hover:text-gold transition-colors">Cynthia Wambua — +254 708 512 408</a>
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          <a href="mailto:wambua@celawllp.com" className="hover:text-gold transition-colors">wambua@celawllp.com</a>
+                          <a href={createAdvocateEmailLink(advocateEmailConfiguration["cynthia-wambua"].address)} className="hover:text-gold transition-colors">{advocateEmailConfiguration["cynthia-wambua"].address}</a>
                         </p>
                         <p className="text-sm text-muted-foreground">
                           <a href="tel:+254704285692" className="hover:text-gold transition-colors">Ezra Nyariki — +254 704 285 692</a>
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          <a href="mailto:nyariki@celawllp.com" className="hover:text-gold transition-colors">nyariki@celawllp.com</a>
+                          <a href={createAdvocateEmailLink(advocateEmailConfiguration["ezra-nyariki"].address)} className="hover:text-gold transition-colors">{advocateEmailConfiguration["ezra-nyariki"].address}</a>
                         </p>
                       </div>
                     </div>
@@ -271,7 +293,7 @@ const Contact = () => {
                       <Mail className="h-5 w-5 text-gold mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold mb-1">Email</p>
-                        <a href="mailto:info@celawllp.com" className="text-sm text-muted-foreground hover:text-gold transition-colors">info@celawllp.com</a>
+                        <a href={`mailto:${firmEmailConfiguration.generalInquiries}`} className="text-sm text-muted-foreground hover:text-gold transition-colors">{firmEmailConfiguration.generalInquiries}</a>
                       </div>
                     </div>
 

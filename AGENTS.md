@@ -5,6 +5,7 @@ React 18 + Vite 5 SPA (React Router), Tailwind v3, TanStack Query. Backend is Lo
 
 - Backend client: `import { supabase } from "@/integrations/supabase/client"` — never edit `src/integrations/supabase/*` (auto-generated).
 - Public website pages/design are fixed by the client; all new functionality must be additive (new routes/pages only).
+- Public firm and advocate email addresses and inquiry subjects are centralized in `src/lib/email-config.ts` to keep contact recipients consistent.
 
 ## Access control
 - Roles live ONLY in `public.user_roles` (enum `app_role`: admin/lawyer/staff), checked through the security-definer functions `public.has_role()` and `public.is_staff()`. Never store roles on `profiles` or derive them from user metadata.
