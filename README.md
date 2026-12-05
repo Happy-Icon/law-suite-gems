@@ -1,102 +1,23 @@
-# C&E Digital Presence
+# C & E Law LLP Advocates — Public Website (`celawllp.com`)
 
-Create a modern, premium, fully responsive law firm website for a firm called "C & E".
+Server-rendered public website for **C & E Law LLP Advocates** (Diani Beach, Kwale County, Kenya), powered by TanStack Start, React 19, Tailwind CSS v4, and Vercel.
 
-Brand Identity:
+## Architecture
+- **Zero-auth public site**: Staff login in the footer links directly to `https://app.celawllp.com/auth` (protected by Cloudflare Turnstile and `@celawllp.com`-only Supabase Auth).
+- **Live CMS content**: `/attorneys` and `/blog` read published entries from the shared Supabase backend managed inside `celawllp-management`.
+- **Hardened consultation intake**: `/contact` posts to the shared `submit-consultation` Supabase Edge Function with Cloudflare Turnstile verification and automatic Resend email notifications.
 
-- The logo symbol is "&" (ampersand).
+## Local Development
+```bash
+cp .env.example .env
+pnpm install
+pnpm dev
+```
 
-- The brand should feel powerful, intelligent, minimalist, and trustworthy.
-
-- Use a sophisticated color palette: deep navy (#0A1F44), charcoal black, warm white, and gold accent (#C6A75E).
-
-- Typography should feel premium and editorial (serif for headings, clean sans-serif for body).
-
-Design Requirements:
-
-- Ultra modern UI
-
-- Clean spacing, strong grid system
-
-- High-end legal aesthetic (not generic template)
-
-- Smooth micro-interactions
-
-- Subtle hover effects
-
-- Animated scroll reveal
-
-- Fully responsive (mobile-first)
-
-- Sticky navigation with smooth transitions
-
-- Dark/light mode toggle
-
-Very Important:
-
-Create structured placeholder sections with clear content input areas so I can manually fill in:
-
-- Firm Overview
-
-- Practice Areas
-
-- Attorney Profiles
-
-- Case Results
-
-- Blog
-
-- Testimonials
-
-- Contact Details
-
-- Office Locations
-
-Use editable content blocks labeled clearly like:
-
-[Insert Firm Description Here]
-
-[Insert Attorney Bio Here]
-
-[Insert Case Result Here]
-
-Pages to Include:
-
-- Home
-
-- About
-
-- Practice Areas
-
-- Attorneys
-
-- Blog
-
-- Contact
-
-The layout must feel like a top-tier international law firm.
-
-Do not use stock generic layouts.
-
-Make it feel custom and premium.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/afa0548b-1c49-4bb4-b1e4-df64e151a718).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Quality Checks
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
 ```

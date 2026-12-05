@@ -1,101 +1,90 @@
-import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { FIRM } from "@/lib/site-data";
 
-const Footer = () => {
+export function Footer() {
+  const staffLoginUrl = `${FIRM.pmsUrl}/auth`;
+
   return (
-    <footer className="bg-primary text-primary-foreground">
-      {/* Gold divider */}
+    <footer className="bg-[#0f1b2d] text-white">
       <div className="h-[2px] gold-gradient" />
-
-      <div className="container mx-auto px-6 lg:px-12 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand */}
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link to="/" className="inline-block mb-6">
-              <p className="text-2xl font-serif font-semibold tracking-wider">
-                C <span className="font-logo text-gold">&</span> E
+            <Link to="/" className="mb-5 inline-block">
+              <p className="font-serif text-2xl font-semibold tracking-wider">
+                C <span className="font-logo text-[#c8a45c]">&amp;</span> E
               </p>
             </Link>
-            <p className="text-sm text-primary-foreground/60 leading-relaxed">
-              [Insert brief firm tagline or mission statement here]
-            </p>
+            <p className="text-sm leading-relaxed text-white/65">{FIRM.tagline}</p>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+            <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#c8a45c]">
               Navigation
             </h4>
-            <ul className="space-y-3">
-              {["About", "Practice Areas", "Attorneys", "Blog", "Contact"].map((item) =>
-              <li key={item}>
-                  <Link
-                  to={`/${item.toLowerCase().replace(" ", "-")}`}
-                  className="text-sm text-primary-foreground/60 hover:text-gold transition-colors duration-300">
-                  
-                    {item}
-                  </Link>
-                </li>
-              )}
+            <ul className="space-y-3 text-sm text-white/70">
+              <li><Link to="/about" className="hover:text-[#c8a45c]">About Us</Link></li>
+              <li><Link to="/practice-areas" className="hover:text-[#c8a45c]">Practice Areas</Link></li>
+              <li><Link to="/attorneys" className="hover:text-[#c8a45c]">Attorneys</Link></li>
+              <li><Link to="/blog" className="hover:text-[#c8a45c]">Legal Insights</Link></li>
+              <li><Link to="/contact" className="hover:text-[#c8a45c]">Book a Consultation</Link></li>
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+            <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#c8a45c]">
               Contact
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-sm text-white/70">
               <li className="flex items-start gap-3">
-                <Phone className="h-4 w-4 mt-0.5 text-gold" />
-                <div className="text-sm text-primary-foreground/60">
-                  <p>Office: <a href="tel:+254757199141" className="hover:text-gold transition-colors">+254 757 199 141</a></p>
-                  <p>Cynthia Wambua: <a href="tel:+254708512408" className="hover:text-gold transition-colors">+254 708 512 408</a></p>
-                  <p>Ezra Nyariki: <a href="tel:+254704285692" className="hover:text-gold transition-colors">+254 704 285 692</a></p>
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45c]" />
+                <div className="space-y-1">
+                  <p>Office: <a href={`tel:${FIRM.officePhone.replace(/\s+/g, "")}`} className="hover:text-[#c8a45c]">{FIRM.officePhone}</a></p>
+                  <p>Cynthia Wambua: <a href={`tel:${FIRM.cynthiaPhone.replace(/\s+/g, "")}`} className="hover:text-[#c8a45c]">{FIRM.cynthiaPhone}</a></p>
+                  <p>Ezra Nyariki: <a href={`tel:${FIRM.ezraPhone.replace(/\s+/g, "")}`} className="hover:text-[#c8a45c]">{FIRM.ezraPhone}</a></p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="h-4 w-4 mt-0.5 text-gold" />
-                <a href="mailto:info@celawllp.com" className="text-sm text-primary-foreground/60 hover:text-gold transition-colors">info@celawllp.com</a>
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45c]" />
+                <a href={`mailto:${FIRM.email}`} className="hover:text-[#c8a45c]">{FIRM.email}</a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 mt-0.5 text-gold" />
-                <span className="text-sm text-primary-foreground/60">5597-80401, Diani Beach, Kenya.</span>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45c]" />
+                <span>{FIRM.location}</span>
               </li>
             </ul>
           </div>
 
-          {/* Office Hours */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-widest mb-6 text-gold font-sans">
+            <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#c8a45c]">
               Office Hours
             </h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/60">
-              <li>Monday – Friday</li>
-              <li>8am - 5pm</li>
-              <li className="pt-2">Saturday</li>
-              <li>​Closed</li>
-              <li className="pt-2">Sunday</li>
-              <li>Closed</li>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              <li>{FIRM.hours.weekdays}</li>
+              <li>{FIRM.hours.saturday}</li>
+              <li>{FIRM.hours.sunday}</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-primary-foreground/40">
-            © {new Date().getFullYear()} C & E Law Firm. All rights reserved.
-          </p>
-          <div className="flex gap-6 text-xs text-primary-foreground/40">
-            <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-gold transition-colors">Disclaimer</a>
-            <Link to="/staff/login" className="hover:text-gold transition-colors">Staff Login</Link>
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 md:flex-row">
+          <p>&copy; {new Date().getFullYear()} {FIRM.name}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link to="/privacy" className="hover:text-[#c8a45c]">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-[#c8a45c]">Terms of Service</Link>
+            <Link to="/disclaimer" className="hover:text-[#c8a45c]">Legal Disclaimer</Link>
+            <a
+              href={staffLoginUrl}
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-white/75 transition-colors hover:text-[#c8a45c]"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-[#c8a45c]" />
+              Staff Login
+            </a>
           </div>
         </div>
       </div>
-    </footer>);
-
-};
-
-export default Footer;
+    </footer>
+  );
+}
