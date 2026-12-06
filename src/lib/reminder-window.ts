@@ -12,8 +12,8 @@ export function appointmentInstantUtc(
   time: string | null,
   tzOffsetMinutes: number = FIRM_TZ_OFFSET_MINUTES
 ): Date {
-  const [y = 0, m = 1, d = 1] = date.split("-").map(Number);
-  const [hh = 9, mm = 0] = (time ?? "09:00").split(":").map(Number);
+  const [y, m, d] = date.split("-").map(Number);
+  const [hh, mm] = (time ?? "09:00").split(":").map(Number);
   return new Date(Date.UTC(y, m - 1, d, hh, mm) - tzOffsetMinutes * 60_000);
 }
 
