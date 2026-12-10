@@ -1,21 +1,48 @@
 import Layout from "@/components/Layout";
 import ScrollReveal from "@/components/ScrollReveal";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
-import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { OfficeLocationMap } from "@/components/OfficeLocationMap";
 import { advocateEmailConfiguration, createAdvocateEmailLink, firmEmailConfiguration } from "@/lib/email-config";
-import { consultationPracticeAreas, consultationRequestSchema } from "@/lib/consultation-request";
+import {
+  consultationPracticeAreas,
+  consultationRequestSchema,
+  mapPracticeAreaToPayload,
+} from "@/lib/consultation-request";
+import { OFFICE_LOCATIONS } from "@/lib/office-locations";
 
-const offices = [
-  {
-    city: "Diani Beach",
-    address: "5597-80401",
-    address2: "Diani Beach, Kenya",
-    phone: "+254 757 199 141",
-    email: firmEmailConfiguration.generalInquiries,
-  },
-];
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        el: HTMLElement,
+        opts: {
+          sitekey: string;
+          action?: string;
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined)?.trim() || "";
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, "") || "";
+const SUPABASE_KEY = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) || "";
+
+function nairobiToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Nairobi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
 
 const Contact = () => {
   const { toast } = useToast();
@@ -27,9 +54,62 @@ const Contact = () => {
     preferredDate: "",
     preferredTime: "",
     message: "",
+    website: "",
   });
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [bookingConfirmation, setBookingConfirmation] = useState<{
+    bookingReference: string;
+    practiceAreaLabel: string;
+    preferredDate: string;
+    preferredTime: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileContainerRef.current) return;
+
+    let cancelled = false;
+    const renderWidget = () => {
+      if (cancelled || !turnstileContainerRef.current || !window.turnstile || turnstileWidgetIdRef.current) {
+        return;
+      }
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: "consultation-booking",
+        callback: (token) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(null),
+        "error-callback": () => setTurnstileToken(null),
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const existingScript = document.querySelector<HTMLScriptElement>(
+        'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]',
+      );
+      if (existingScript) {
+        existingScript.addEventListener("load", renderWidget, { once: true });
+      } else {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.addEventListener("load", renderWidget, { once: true });
+        document.head.appendChild(script);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,64 +117,108 @@ const Contact = () => {
     if (!validatedRequest.success) {
       toast({
         title: "Please check your details",
-        description: "Complete each required field with valid information, then try again.",
+        description:
+          validatedRequest.error.issues[0]?.message ??
+          "Complete each required field with valid information, then try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast({
+        title: "Security verification required",
+        description: "Please complete the security check before submitting your consultation request.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!SUPABASE_URL || !SUPABASE_KEY) {
+      toast({
+        title: "Booking service unavailable",
+        description: "Please contact us directly at +254 757 199 141 or info@celawllp.com.",
         variant: "destructive",
       });
       return;
     }
 
     const request = validatedRequest.data;
+    const { practiceArea, practiceAreaLabel } = mapPracticeAreaToPayload(request.practiceArea);
     setSubmitting(true);
 
-    const confirmationKey = `booking-${request.email}-${Date.now()}`;
-    const { error } = await supabase.from("appointments").insert({
-      client_name: request.name,
-      client_email: request.email,
-      client_phone: request.phone,
-      practice_area: request.practiceArea,
-      preferred_date: request.preferredDate || null,
-      preferred_time: request.preferredTime || null,
-      notes: request.message,
-    });
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-consultation`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+        },
+        body: JSON.stringify({
+          client_name: request.name,
+          client_email: request.email,
+          client_phone: request.phone,
+          practice_area: practiceArea,
+          practice_area_label: practiceAreaLabel,
+          preferred_date: request.preferredDate,
+          preferred_time: request.preferredTime,
+          notes: request.message,
+          website: formData.website,
+          "cf-turnstile-response": turnstileToken ?? "",
+        }),
+      });
 
-    setSubmitting(false);
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        id?: string;
+        bookingReference?: string;
+        practiceAreaLabel?: string;
+        error?: string;
+      };
 
-    if (error) {
+      if (!response.ok || !payload.ok) {
+        toast({
+          title: "Could not submit consultation",
+          description:
+            payload.error || "Please try again, or reach us directly at +254 757 199 141.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      setBookingConfirmation({
+        bookingReference: payload.bookingReference ?? `CONS-${(payload.id ?? "").slice(0, 8).toUpperCase()}`,
+        practiceAreaLabel: payload.practiceAreaLabel ?? practiceAreaLabel,
+        preferredDate: request.preferredDate,
+        preferredTime: request.preferredTime,
+      });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        practiceArea: "",
+        preferredDate: "",
+        preferredTime: "",
+        message: "",
+        website: "",
+      });
       toast({
-        title: "Something went wrong",
-        description: "Please try again, or reach us directly using the contact details.",
+        title: "Consultation request received",
+        description: "A confirmation summary with your booking reference has been sent to your email.",
+      });
+    } catch {
+      toast({
+        title: "Network error",
+        description: "Unable to reach the booking service right now. Please try again shortly.",
         variant: "destructive",
       });
-      return;
+    } finally {
+      setSubmitting(false);
+      setTurnstileToken(null);
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
     }
-
-    // Confirmation email — sent in the background, never blocks the booking.
-    supabase.functions
-      .invoke("send-transactional-email", {
-        body: {
-          templateName: "booking-confirmation",
-          recipientEmail: request.email,
-          idempotencyKey: confirmationKey,
-          templateData: {
-            name: request.name,
-            practiceArea: request.practiceArea,
-            date: request.preferredDate || null,
-            time: request.preferredTime || null,
-          },
-        },
-      })
-      .catch(() => {});
-
-    setSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      practiceArea: "",
-      preferredDate: "",
-      preferredTime: "",
-      message: "",
-    });
   };
 
   return (
@@ -192,11 +316,11 @@ const Contact = () => {
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium mb-2">
-                        Preferred Date <span className="text-muted-foreground font-normal">(optional)</span>
-                      </label>
+                      <label className="block text-sm font-medium mb-2">Preferred Date</label>
                       <input
                         type="date"
+                        required
+                        min={nairobiToday()}
                         value={formData.preferredDate}
                         onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
@@ -204,10 +328,11 @@ const Contact = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Preferred Time <span className="text-muted-foreground font-normal">(optional)</span>
+                        Preferred Time <span className="text-muted-foreground font-normal">(EAT)</span>
                       </label>
                       <input
                         type="time"
+                        required
                         value={formData.preferredTime}
                         onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                         className="w-full px-4 py-3 bg-secondary border border-border rounded-sm text-sm focus:outline-none focus:border-gold transition-colors"
@@ -228,10 +353,36 @@ const Contact = () => {
                     />
                   </div>
 
-                  {submitted && (
-                    <p className="text-sm text-gold">
-                      Thank you — your inquiry has been received. The firm will respond as soon as possible.
-                    </p>
+                  {/* Honeypot field for spam filtering */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
+                  {TURNSTILE_SITE_KEY && (
+                    <div ref={turnstileContainerRef} className="min-h-[65px]" />
+                  )}
+
+                  {bookingConfirmation && (
+                    <div className="p-5 bg-secondary border border-gold/40 rounded-sm space-y-1.5 text-sm">
+                      <div className="flex items-center gap-2 font-semibold text-gold">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>Consultation Request Logged — {bookingConfirmation.bookingReference}</span>
+                      </div>
+                      <p className="text-muted-foreground">
+                        {bookingConfirmation.practiceAreaLabel} ·{" "}
+                        {bookingConfirmation.preferredDate} at {bookingConfirmation.preferredTime} (EAT).
+                        We have sent a full confirmation summary to your email inbox.
+                      </p>
+                    </div>
                   )}
 
                   <button
@@ -329,8 +480,8 @@ const Contact = () => {
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {offices.map((office, i) => (
-              <ScrollReveal key={i} delay={i * 0.15}>
+            {OFFICE_LOCATIONS.map((office, i) => (
+              <ScrollReveal key={office.id} delay={i * 0.15}>
                 <div className="bg-card border border-border rounded-sm p-8 hover:border-gold/30 hover:shadow-lg transition-all duration-500">
                   <h3 className="text-xl font-serif font-semibold mb-4">{office.city}</h3>
                   <div className="space-y-3">
@@ -357,14 +508,8 @@ const Contact = () => {
             ))}
           </div>
 
-          {/* Map placeholder */}
           <ScrollReveal delay={0.3}>
-            <div className="mt-16 aspect-[21/9] bg-muted rounded-sm flex items-center justify-center max-w-4xl mx-auto">
-              <div className="text-center text-muted-foreground/40">
-                <MapPin className="h-10 w-10 mx-auto mb-3 text-gold/30" />
-                <p className="text-sm">[Insert Map / Google Maps Embed]</p>
-              </div>
-            </div>
+            <OfficeLocationMap office={OFFICE_LOCATIONS[0]} />
           </ScrollReveal>
         </div>
       </section>
