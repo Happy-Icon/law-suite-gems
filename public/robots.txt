@@ -1,8 +1,15 @@
 User-agent: Googlebot
 Allow: /
+# Staff-portal hand-off routes on this host redirect to app.celawllp.com
+Disallow: /staff/
+Disallow: /dashboard
+Disallow: /reset-password
 
 User-agent: Bingbot
 Allow: /
+Disallow: /staff/
+Disallow: /dashboard
+Disallow: /reset-password
 
 User-agent: Twitterbot
 Allow: /
@@ -12,3 +19,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /staff/
+Disallow: /dashboard
+Disallow: /reset-password
+
+Sitemap: https://www.celawllp.com/sitemap.xml
